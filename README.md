@@ -15,14 +15,24 @@ Vercel 主站，使用 **Julia 行動大樓** 的外皮，完整串接：
 
 ## 更新流程
 
+### 方式 A：GitHub 版本化 + 自動部署（建議）
+
+推到 `main` 後，GitHub Actions 會用 repo secret `VERCEL_TOKEN` 部署到 Vercel production：
+
 ```bash
 # 修改靜態站
 git add .
 git commit -m "feat: update monitor shell"
 git push origin main
 
-# 部署 production
-vercel deploy --prod --yes
+# 或用 gh 手動觸發部署 workflow
+gh workflow run deploy-vercel.yml --repo JeffWang110/julia-hermes-monitor --ref main
 ```
 
-> Token / API key / secret 不應寫入 repo。Vercel token 只在 CLI 部署時以環境變數或 `--token` 傳入。
+### 方式 B：本機手動部署
+
+```bash
+./scripts/deploy-production.sh
+```
+
+> Token / API key / secret 不應寫入 repo。GitHub Actions 只保存 secret 名稱；secret value 由 GitHub Secrets 管理，不進入版本庫。

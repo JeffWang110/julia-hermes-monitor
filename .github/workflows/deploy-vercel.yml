@@ -1,0 +1,54 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Vercel Production Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate static files
+        run: |
+          node --check app.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          required = [Path('index.html'), Path('styles.css'), Path('app.js'), Path('vercel.json')]
+          for p in required:
+              assert p.exists(), f'missing {p}'
+          json.loads(Path('vercel.json').read_text())
+          blob = ''.join(p.read_text('utf-8', 'ignore') for p in required)
+          assert 'julia-hermes-monitor' in blob
+          assert 'jeffwang110.github.io/dashboard' in blob
+          assert 'julia-xingdong-dalou.web.app' in blob
+          assert not re.search(r'vcp_[A-Za-z0-9]{20,}|vca_[A-Za-z0-9]{20,}|vcr_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}', blob)
+          print('static validation ok')
+          PY
+
+      - name: Pull Vercel project settings
+        run: npx --yes vercel@54.3.0 pull --yes --environment=production --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy Production
+        run: npx --yes vercel@54.3.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
