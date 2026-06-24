@@ -2,6 +2,7 @@
 
 Vercel 主站，使用 **Julia 行動大樓** 的外皮，完整串接：
 
+- Production: <https://julia-hermes-monitor.vercel.app>
 - NB Hermes dashboard: <https://jeffwang110.github.io/dashboard/>
 - Julia 行動大樓 updates: <https://julia-xingdong-dalou.web.app/#updates>
 
