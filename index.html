@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Julia Hermes Monitor · Vercel 戰情室</title>
+<meta name="description" content="以 Julia 行動大樓外皮整合 NB Hermes Dashboard 與 weekly updates 的 Vercel 主站。" />
+<meta property="og:title" content="Julia Hermes Monitor · Vercel 戰情室" />
+<meta property="og:description" content="行動大樓外皮 × NB Hermes Dashboard × GitHub/Vercel 版本化部署。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="hero" id="top">
+  <svg class="skyline" viewBox="0 0 640 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="tower-back">
+      <rect x="30" y="130" width="74" height="190" rx="3"/><rect x="118" y="78" width="86" height="242" rx="3"/>
+      <rect x="220" y="154" width="62" height="166" rx="3"/><rect x="302" y="38" width="98" height="282" rx="3"/>
+      <rect x="421" y="112" width="72" height="208" rx="3"/><rect x="510" y="168" width="92" height="152" rx="3"/>
+    </g>
+    <g class="tower-window">
+      <rect x="330" y="68" width="12" height="12"/><rect x="357" y="68" width="12" height="12"/><rect x="330" y="98" width="12" height="12"/><rect x="357" y="98" width="12" height="12"/>
+      <rect x="140" y="106" width="12" height="12"/><rect x="168" y="106" width="12" height="12"/><rect x="140" y="136" width="12" height="12"/><rect x="168" y="136" width="12" height="12"/>
+      <rect x="536" y="198" width="12" height="12"/><rect x="565" y="198" width="12" height="12"/>
+    </g>
+    <path class="route" d="M38 269 C154 215 226 292 328 221 C430 150 501 194 610 92" />
+    <circle class="route-dot" cx="610" cy="92" r="6" />
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">JULIA · VERCEL MAIN MONITOR</div>
+      <h1>Julia Hermes Monitor</h1>
+      <div class="en">MOBILE BUILDING SHELL / NB HERMES DASHBOARD / GITHUB VERSIONING</div>
+      <p class="lead">以 <strong>Julia 行動大樓</strong> 的紙感外皮作為入口，完整串接 NB Hermes 戰情室與行動大樓 weekly updates；公開部署走 Vercel，版本更新走 GitHub CLI。</p>
+      <div class="meta-line" id="metaLine">載入版本與監控資料中…</div>
+    </div>
+    <div class="hero-card" aria-label="current integration status">
+      <div class="hero-card-head">Integration Status</div>
+      <div class="hero-stat"><b id="statSkills">—</b><span>Hermes skills</span></div>
+      <div class="hero-stat"><b id="statRoutes">—</b><span>search routes</span></div>
+      <div class="hero-stat"><b id="statSites">—</b><span>healthy deployments</span></div>
+      <div class="status-row"><span class="pulse"></span><span id="liveStatus">Live iframe + data bridge ready</span></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="stripe" id="stripe"></div></div>
+</header>
+
+<nav class="nav" aria-label="主要導覽">
+  <div class="wrap nav-inner">
+    <a class="mark" href="#top">🏢 Julia</a>
+    <a href="#overview" class="active">總覽</a>
+    <a href="#nb-hermes">NB Hermes</a>
+    <a href="#updates">更新</a>
+    <a href="#versioning">版本</a>
+    <a class="ghost" href="https://jeffwang110.github.io/dashboard/" target="_blank" rel="noreferrer">原戰情室 ↗</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="overview" class="section reveal">
+    <div class="shead">
+      <div>
+        <div class="idx">00 — 主控總覽</div>
+        <h2>兩站串接控制台</h2>
+        <div class="en2">VERCEL SHELL · LIVE BRIDGE · FULL CONTENT EMBED</div>
+      </div>
+      <button class="soft-btn" id="refreshBtn" type="button">重新讀取資料</button>
+    </div>
+    <div class="cards metric-grid" id="metricGrid">
+      <article class="metric"><span>資料來源</span><strong>2</strong><em>Dashboard + Updates</em></article>
+      <article class="metric"><span>部署管道</span><strong>Vercel</strong><em>Production deploy</em></article>
+      <article class="metric"><span>版本管道</span><strong>gh</strong><em>GitHub CLI / repo commit</em></article>
+      <article class="metric"><span>串接模式</span><strong>Live</strong><em>iframe + dashboard JSON bridge</em></article>
+    </div>
+    <div class="brief-grid">
+      <article class="note-card">
+        <h3>NB Hermes 主體</h3>
+        <p>下方以 live iframe 完整呈現 <code>jeffwang110.github.io/dashboard/</code>，保留原本 Botanical v4、搜尋、Studio Agent 抽屜與部署觀測資訊。</p>
+      </article>
+      <article class="note-card">
+        <h3>行動大樓外皮</h3>
+        <p>視覺語彙沿用 <code>julia-xingdong-dalou.web.app/#updates</code>：米色紙底、朱色導覽、建築剪影、週誌卡片與抽屜式資訊架構。</p>
+      </article>
+      <article class="note-card">
+        <h3>資料安全</h3>
+        <p>靜態站只保存公開 URL 與 metadata，不保存 Vercel token、API secret、環境變數或任何認證內容。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="nb-hermes" class="section reveal">
+    <div class="shead">
+      <div>
+        <div class="idx">01 — NB Hermes 主體</div>
+        <h2>NB Hermes Dashboard · 完整內嵌</h2>
+        <div class="en2">SOURCE: JEFFWANG110.GITHUB.IO / DASHBOARD</div>
+      </div>
+      <div class="actions">
+        <a class="soft-btn" href="https://jeffwang110.github.io/dashboard/" target="_blank" rel="noreferrer">開啟原頁</a>
+        <button class="soft-btn" data-frame="hermesFrame" type="button">重載 iframe</button>
+      </div>
+    </div>
+    <div class="bridge-panel">
+      <div class="bridge-copy">
+        <h3>Live data bridge</h3>
+        <p id="dashboardSummary">正在從原戰情室讀取公開 metadata…</p>
+        <div class="pill-row" id="dashboardPills"></div>
+      </div>
+      <div class="mini-log" id="miniLog" aria-live="polite"></div>
+    </div>
+    <div class="frame-shell hermes-shell">
+      <div class="frame-top"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span>NB Hermes Dashboard · Botanical v4</span></div>
+      <iframe id="hermesFrame" title="NB Hermes Dashboard" src="https://jeffwang110.github.io/dashboard/?embed=vercel-monitor" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin"></iframe>
+    </div>
+  </section>
+
+  <section id="updates" class="section reveal">
+    <div class="shead">
+      <div>
+        <div class="idx">02 — 行動大樓週誌</div>
+        <h2>Weekly Updates · 外皮來源</h2>
+        <div class="en2">SOURCE: JULIA-XINGDONG-DALOU.WEB.APP / #UPDATES</div>
+      </div>
+      <div class="actions">
+        <a class="soft-btn" href="https://julia-xingdong-dalou.web.app/#updates" target="_blank" rel="noreferrer">開啟原頁</a>
+        <button class="soft-btn" data-frame="updatesFrame" type="button">重載 iframe</button>
+      </div>
+    </div>
+    <div class="timeline local-timeline" id="timeline">
+      <article><b>Shell</b><span>沿用行動大樓 hero / nav / updates 風格作為主體外觀。</span></article>
+      <article><b>Bridge</b><span>NB Hermes dashboard 以 live iframe 與 JSON metrics 方式接入。</span></article>
+      <article><b>Deploy</b><span>本站由 Vercel production deploy；程式碼版本由 GitHub repo 管理。</span></article>
+    </div>
+    <div class="frame-shell updates-shell">
+      <div class="frame-top"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span>Julia 行動大樓 · #updates</span></div>
+      <iframe id="updatesFrame" title="Julia 行動大樓 updates" src="https://julia-xingdong-dalou.web.app/#updates" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin"></iframe>
+    </div>
+  </section>
+
+  <section id="versioning" class="section reveal">
+    <div class="shead">
+      <div>
+        <div class="idx">03 — 版本與部署</div>
+        <h2>GitHub CLI → Vercel Production</h2>
+        <div class="en2">SOURCE CONTROL FIRST · TOKEN NOT STORED</div>
+      </div>
+      <a class="soft-btn" href="https://github.com/JeffWang110/julia-hermes-monitor" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+    </div>
+    <div class="pipeline">
+      <div><span>1</span><b>Local Build</b><p>產生靜態 HTML / CSS / JS，不含任何 secret。</p></div>
+      <div><span>2</span><b>gh CLI</b><p>用 GitHub CLI 建立 repo、commit、push，作為正式版本來源。</p></div>
+      <div><span>3</span><b>Vercel CLI</b><p>用一次性 token 做 production deploy；部署完成後驗證 HTTP / DOM / iframe。</p></div>
+    </div>
+    <pre class="codeblock"><code>gh repo view JeffWang110/julia-hermes-monitor
+vercel deploy --prod --yes</code></pre>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="big">Julia Hermes Monitor</div>
+    <p>Vercel shell for NB Hermes dashboard and Julia 行動大樓 updates.</p>
+    <p class="muted">Public metadata only · no tokens stored · build time: <span id="buildTime">—</span></p>
+  </div>
+</footer>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
