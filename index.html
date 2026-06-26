@@ -52,6 +52,7 @@
     <a href="#overview" class="active">總覽</a>
     <a href="#nb-hermes">NB Hermes</a>
     <a href="#updates">更新</a>
+    <a href="#security">資安</a>
     <a href="#versioning">版本</a>
     <a class="ghost" href="https://jeffwang110.github.io/dashboard/" target="_blank" rel="noreferrer">原戰情室 ↗</a>
   </div>
@@ -138,10 +139,45 @@
     </div>
   </section>
 
+  <section id="security" class="section reveal">
+    <div class="shead">
+      <div>
+        <div class="idx">03 — 資安掃描閉環</div>
+        <h2>Security Scanner · GitHub Pages + ATR</h2>
+        <div class="en2">INTEGRATED SECURITY SCANNING · DAILY 08:00</div>
+      </div>
+      <a class="soft-btn" href="https://julian-security-scanner.surge.sh/" target="_blank" rel="noreferrer">掃描流程圖 ↗</a>
+    </div>
+    <div class="cards metric-grid" id="securityMetrics">
+      <article class="metric"><span>掃描層級</span><strong>2</strong><em>GitHub Pages + ATR</em></article>
+      <article class="metric"><span>掃描目標</span><strong>7+</strong><em>Pages repos + Agent projects</em></article>
+      <article class="metric"><span>掃描規則</span><strong>421+</strong><em>ATR rules + Custom patterns</em></article>
+      <article class="metric"><span>上次掃描</span><strong id="lastScan">—</strong><em>Daily 08:00</em></article>
+    </div>
+    <div class="brief-grid">
+      <article class="note-card">
+        <h3>第一層：GitHub Pages 掃描</h3>
+        <p>掃描公開網頁原始碼中的資安風險：<code>Secrets</code>（API Keys、Tokens）、<code>PII</code>（Email、身分證、手機）、<code>Sensitive URL</code>（localhost、私有 IP）、<code>XSS Risk</code>（javascript:、innerHTML）、<code>Config Risk</code>（CORS、HTTP）。</p>
+      </article>
+      <article class="note-card">
+        <h3>第二層：ATR 掃描（AI Agent 威脅檢測）</h3>
+        <p>整合 <code>Agent-Threat-Rule</code> 規則庫，檢測 AI Agent 相關檔案中的威脅：<code>Prompt Injection</code>（提示注入）、<code>Tool Poisoning</code>（工具汙染）、<code>Credential Exfiltration</code>（憑證洩漏）、<code>Unauthorized Execution</code>（未授權執行）。</p>
+      </article>
+      <article class="note-card">
+        <h3>通知策略</h3>
+        <p><strong>🔴 Critical / 🟠 High</strong> → Discord 即時通知。<strong>🟡 Medium / 🔵 Low</strong> → 記錄報告。每日 08:00 自動掃描，結果儲存至 <code>~/.hermes/cron_artifacts/security_scans/</code>。</p>
+      </article>
+    </div>
+    <div class="security-links">
+      <a class="soft-btn" href="https://github.com/Agent-Threat-Rule/agent-threat-rules" target="_blank" rel="noreferrer">ATR 規則庫 ↗</a>
+      <a class="soft-btn" href="https://julian-security-scanner.surge.sh/" target="_blank" rel="noreferrer">掃描流程圖 ↗</a>
+    </div>
+  </section>
+
   <section id="versioning" class="section reveal">
     <div class="shead">
       <div>
-        <div class="idx">03 — 版本與部署</div>
+        <div class="idx">04 — 版本與部署</div>
         <h2>GitHub CLI → Vercel Production</h2>
         <div class="en2">SOURCE CONTROL FIRST · TOKEN NOT STORED</div>
       </div>
